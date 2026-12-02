@@ -1,6 +1,11 @@
-pull_request_rules:
+merge_protections_settings:
+  auto_merge_conditions: true
+
+merge_protections:
   - name: merge [bot] PRs when CI pass
-    conditions:
+    if:
+      - base = main
+    success_conditions:
       - check-success = "check-build"
       - check-success = "pre-commit.ci - pr"
       - or:
@@ -9,7 +14,3 @@ pull_request_rules:
           - author = mc-rtc-nixpkgs-flake-updater[bot]
           - author = github-actions[bot]
           - author = pre-commit-ci[bot]
-    actions:
-      merge:
-merge_queue:
-  queue_controls_comment: false
